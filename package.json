@@ -1,0 +1,127 @@
+{
+  "name": "local-ai-chat",
+  "displayName": "Local AI Code Assistant",
+  "description": "VS Code extension for local AI-powered code assistance with context awareness",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Machine Learning",
+    "Snippets"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localaichat.start",
+        "title": "Local AI: Start Chat"
+      },
+      {
+        "command": "localaichat.createContext",
+        "title": "Local AI: Create New Context"
+      },
+      {
+        "command": "localaichat.switchContext",
+        "title": "Local AI: Switch Context"
+      },
+      {
+        "command": "localaichat.clearContext",
+        "title": "Local AI: Clear Current Context"
+      },
+      {
+        "command": "localaichat.updateDirectoryStructure",
+        "title": "Local AI: Update Project Structure"
+      },
+      {
+        "command": "localaichat.analyzeCode",
+        "title": "Local AI: Analyze Current File"
+      },
+      {
+        "command": "localaichat.suggestChanges",
+        "title": "Local AI: Suggest Code Improvements"
+      },
+      {
+        "command": "localaichat.trackChanges",
+        "title": "Local AI: Track File Changes"
+      },
+      {
+        "command": "extension.askOllama",
+        "title": "Ask Ollama"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "localaichat.start",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "localaichat.start",
+          "when": "true"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Local AI Chat",
+      "properties": {
+        "localAiChat.model": {
+          "type": "string",
+          "default": "deepseek-r1:latest",
+          "description": "Model to use for chat"
+        },
+        "localAiChat.maxContextLength": {
+          "type": "number",
+          "default": 20,
+          "description": "Maximum number of messages to keep in context"
+        },
+        "localAiChat.trackFileChanges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically track file changes in context"
+        },
+        "localAiChat.codeAnalysis": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic code analysis"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src/**/*.ts",
+    "test": "node ./out/test/runTest.js npm run compile && mocha --require ts-node/register test/**/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/glob": "^7.2.0",
+    "@types/jest": "^29.5.14",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "16.x",
+    "@types/vscode": "1.96.0",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "@vscode/test-cli": "0.0.10",
+    "@vscode/test-electron": "2.4.1",
+    "eslint": "^8.47.0",
+    "glob": "^7.2.3",
+    "mocha": "11.1.0",
+    "ts-node": "10.9.2",
+    "typescript": "~4.9.5"
+  },
+  "dependencies": {
+    "local-ai-chat": "file:",
+    "ollama": "0.5.7"
+  },
+  "activationEvents": [
+    "*"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES6",
+    "lib": ["ES6", "DOM"],
+    "module": "NodeNext",
+    "outDir": "src/out",
+    "rootDir": "src",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "typeRoots": ["./node_modules/@types", "./types"],
+    "sourceMap": true,
+    "moduleResolution": "nodenext"
+  },
+  "exclude": ["node_modules", ".vscode-test"],
+  "include": [
+    "src/**/*.ts",
+    "src/test/**/*.ts"
+  ]
+}
